@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hộp Quà Giáng Sinh — Gửi Lời Chúc Ấm Áp</title>
+  <meta
+    name="description"
+    content="Trang web tương tác mở hộp quà Giáng Sinh ASCII, ngắm cây thông ký tự bàn phím lớn dần dưới tuyết rơi cùng giai điệu We Wish You a Merry Christmas và lời chúc cá nhân hóa."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312201d'/%3E%3Cpolygon points='32,8 48,28 40,28 52,44 38,44 54,54 10,54 26,44 12,44 24,28 16,28' fill='%234ade80'/%3E%3Ccircle cx='32' cy='9' r='4' fill='%23fde047'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div id="top-message" class="top-message" aria-live="polite"></div>
+      <div class="topbar-actions">
+        <button
+          id="theme-btn"
+          type="button"
+          class="btn btn-ghost"
+          title="Đổi giao diện sáng/tối"
+          aria-label="Đổi giao diện sáng hoặc tối"
+        >
+          Sáng
+        </button>
+        <button
+          id="mute-btn"
+          type="button"
+          class="btn btn-ghost"
+          title="Bật hoặc tắt nhạc"
+          aria-label="Bật hoặc tắt nhạc"
+        >
+          Âm thanh: Bật
+        </button>
+        <button
+          id="share-btn"
+          type="button"
+          class="btn btn-ghost hidden"
+          title="Sao chép đường dẫn tặng bạn bè"
+        >
+          Sao chép link
+        </button>
+        <button
+          id="reset-btn"
+          type="button"
+          class="btn btn-primary hidden"
+        >
+          Chơi lại
+        </button>
+      </div>
+    </header>
+
+    <main id="stage" class="stage-card">
+      <div id="inner-glow" class="inner-glow" aria-hidden="true"></div>
+
+      <!-- Step 1: Name Entry -->
+      <section id="name-view" class="stage-view name-view" aria-label="Nhập tên người nhận">
+        <pre id="welcome-ascii" class="ascii-art welcome-ascii" aria-hidden="true"></pre>
+        <div class="name-copy">
+          <h1>Có một món quà dành cho bạn</h1>
+          <p>Nhập tên của bạn trước khi mở hộp quà nhé.</p>
+        </div>
+        <form id="name-form" class="name-form">
+          <label for="name-input" class="sr-only">Tên của bạn</label>
+          <input
+            id="name-input"
+            type="text"
+            maxlength="32"
+            placeholder="Nhập tên của bạn..."
+            autocomplete="off"
+          />
+          <button id="name-submit-btn" type="submit" class="btn btn-primary btn-lg">
+            Tiếp tục
+          </button>
+        </form>
+      </section>
+
+      <!-- Step 2: Interactive ASCII Gift Box (no crack progress bar or counter) -->
+      <section id="gift-view" class="stage-view gift-view hidden" aria-label="Mở hộp quà Giáng Sinh">
+        <button
+          id="gift-btn"
+          type="button"
+          class="gift-btn gift-idle-float"
+          aria-label="Hộp quà Giáng Sinh — chạm hoặc nhấn để mở"
+        >
+          <pre id="gift-canvas" class="ascii-art gift-ascii"></pre>
+        </button>
+        <p class="gift-hint">Chạm hoặc nhấn vào hộp quà</p>
+      </section>
+
+      <!-- Step 3: Giant 2x ASCII Christmas Tree Cutscene -->
+      <section id="tree-view" class="stage-view tree-view hidden" aria-label="Cây thông Giáng Sinh">
+        <pre id="ascii-canvas" class="ascii-art tree-ascii"></pre>
+      </section>
+
+      <!-- Particle Burst & Flash Overlays -->
+      <div id="burst-layer" class="burst-layer" aria-hidden="true"></div>
+      <div id="flash-overlay" class="flash-overlay" aria-hidden="true"></div>
+    </main>
+
+    <footer class="greeting-footer" aria-live="polite">
+      <div id="greeting-title" class="greeting-title"></div>
+      <div id="lyric-caption" class="lyric-caption"></div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
